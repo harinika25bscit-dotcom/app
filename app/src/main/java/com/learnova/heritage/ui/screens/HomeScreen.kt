@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.learnova.heritage.data.HeritageCategory
 import com.learnova.heritage.data.HeritageItem
 import com.learnova.heritage.data.HeritageRepository
+import com.learnova.heritage.ui.components.LearnovaLogo
 
 @Composable
 fun HomeScreen(
@@ -65,19 +66,7 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            Column {
-                Text(
-                    text = "Learnova",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    text = "Explore World & Cultural Heritage",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            LearnovaLogo()
         }
 
         // Learning Progress Card
