@@ -3,6 +3,7 @@ package com.learnova.heritage.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -21,6 +22,7 @@ class UserProgressStore(private val context: Context) {
         val BOOKMARKED_IDS = stringSetPreferencesKey("bookmarked_ids")
         val LEARNED_IDS = stringSetPreferencesKey("learned_ids")
         val BEST_QUIZ_SCORE = intPreferencesKey("best_quiz_score")
+        val HAS_SEEN_WELCOME = booleanPreferencesKey("has_seen_welcome")
     }
 
     val bookmarkedIds: Flow<Set<String>> = context.dataStore.data.map { prefs ->
@@ -33,6 +35,10 @@ class UserProgressStore(private val context: Context) {
 
     val bestQuizScore: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[Keys.BEST_QUIZ_SCORE] ?: 0
+    }
+
+    val hasSeenWelcome: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[Keys.HAS_SEEN_WELCOME] ?: false
     }
 
     suspend fun toggleBookmark(id: String) {
@@ -55,6 +61,12 @@ class UserProgressStore(private val context: Context) {
             if (score > current) {
                 prefs[Keys.BEST_QUIZ_SCORE] = score
             }
+        }
+    }
+
+    suspend fun setWelcomeSeen() {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.HAS_SEEN_WELCOME] = true
         }
     }
 }
