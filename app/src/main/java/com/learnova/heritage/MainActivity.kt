@@ -35,6 +35,7 @@ import com.learnova.heritage.data.UserProgressStore
 import com.learnova.heritage.ui.screens.ExploreScreen
 import com.learnova.heritage.ui.screens.HomeScreen
 import com.learnova.heritage.ui.screens.QuizScreen
+import com.learnova.heritage.ui.screens.RegisterScreen
 import com.learnova.heritage.ui.screens.SavedScreen
 import com.learnova.heritage.ui.screens.SiteDetailScreen
 import com.learnova.heritage.ui.screens.SplashScreen
@@ -60,12 +61,18 @@ class MainActivity : ComponentActivity() {
             LearnovaTheme {
                 var showSplash by remember { mutableStateOf(true) }
                 val hasSeenWelcome by progressStore.hasSeenWelcome.collectAsState(initial = false)
+                val isRegistered by progressStore.isRegistered.collectAsState(initial = false)
                 val scope = rememberCoroutineScope()
 
                 when {
                     showSplash -> SplashScreen(onFinished = { showSplash = false })
                     !hasSeenWelcome -> WelcomeScreen(
                         onGetStarted = { scope.launch { progressStore.setWelcomeSeen() } }
+                    )
+                    !isRegistered -> RegisterScreen(
+                        onRegisterSuccess = { name, email ->
+                            scope.launch { progressStore.registerUser(name, email) }
+                        }
                     )
                     else -> LearnovaMainScaffold(progressStore = progressStore)
                 }

@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -23,6 +24,9 @@ class UserProgressStore(private val context: Context) {
         val LEARNED_IDS = stringSetPreferencesKey("learned_ids")
         val BEST_QUIZ_SCORE = intPreferencesKey("best_quiz_score")
         val HAS_SEEN_WELCOME = booleanPreferencesKey("has_seen_welcome")
+        val IS_REGISTERED = booleanPreferencesKey("is_registered")
+        val USER_NAME = stringPreferencesKey("user_name")
+        val USER_EMAIL = stringPreferencesKey("user_email")
     }
 
     val bookmarkedIds: Flow<Set<String>> = context.dataStore.data.map { prefs ->
@@ -39,6 +43,14 @@ class UserProgressStore(private val context: Context) {
 
     val hasSeenWelcome: Flow<Boolean> = context.dataStore.data.map { prefs ->
         prefs[Keys.HAS_SEEN_WELCOME] ?: false
+    }
+
+    val isRegistered: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[Keys.IS_REGISTERED] ?: false
+    }
+
+    val userName: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[Keys.USER_NAME] ?: ""
     }
 
     suspend fun toggleBookmark(id: String) {
@@ -67,6 +79,14 @@ class UserProgressStore(private val context: Context) {
     suspend fun setWelcomeSeen() {
         context.dataStore.edit { prefs ->
             prefs[Keys.HAS_SEEN_WELCOME] = true
+        }
+    }
+
+    suspend fun registerUser(name: String, email: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.USER_NAME] = name
+            prefs[Keys.USER_EMAIL] = email
+            prefs[Keys.IS_REGISTERED] = true
         }
     }
 }
