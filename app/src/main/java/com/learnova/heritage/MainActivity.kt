@@ -37,6 +37,7 @@ import com.learnova.heritage.ui.screens.HomeScreen
 import com.learnova.heritage.ui.screens.QuizScreen
 import com.learnova.heritage.ui.screens.SavedScreen
 import com.learnova.heritage.ui.screens.SiteDetailScreen
+import com.learnova.heritage.ui.screens.SplashScreen
 import com.learnova.heritage.ui.theme.LearnovaTheme
 import kotlinx.coroutines.launch
 
@@ -56,7 +57,12 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             LearnovaTheme {
-                LearnovaMainScaffold(progressStore = progressStore)
+                var showSplash by remember { mutableStateOf(true) }
+                if (showSplash) {
+                    SplashScreen(onFinished = { showSplash = false })
+                } else {
+                    LearnovaMainScaffold(progressStore = progressStore)
+                }
             }
         }
     }
